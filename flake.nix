@@ -35,7 +35,9 @@
 
           propagatedBuildInputs = lib.attrValues {
             inherit (pyPkgs)
+              aiogram
               python-telegram-bot
+              requests
               ;
           };
 
