@@ -38,6 +38,7 @@
               aiogram
               python-telegram-bot
               requests
+              pyyaml
               ;
           };
 
