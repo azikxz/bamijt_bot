@@ -18,16 +18,18 @@
 
 ## Доступ к боту:
 
-https://bamijt_real_human_bot.t.me бот в телеграме, возможно будет 24/7, возможно нет, а может пошли вы нахуй с такими хотелками, нету деняг на сервер
+https://bamijt_real_human_bot.t.me бот в телеграме,
+возможно будет 24/7, возможно нет,
+а может пошли вы нахуй трижды с такими хотелками, нету деняг на сервер
 токены естественно ограничены, покупать не хочу, вот так мы и живем
 
 ---
 
 ## Переменные окружения:
 
-DB_BOT_PATH -> путь до локальной датабазы
-TELEGRAM_BOT_TOKEN -> токен вашего бота, получать у https::/BotFather.t.me
-GIGACHAT_AUTH_KEY -> ключик для доступа к апишке gigachat
+- DB_BOT_PATH -> путь до локальной датабазы
+- TELEGRAM_BOT_TOKEN -> токен вашего бота, получать у https::/BotFather.t.me
+- GIGACHAT_AUTH_KEY -> ключик для доступа к апишке gigachat
 
 ---
 
@@ -39,9 +41,9 @@ GIGACHAT_AUTH_KEY -> ключик для доступа к апишке gigachat
 nix build --option substituters 'https://cache.nixos.org'
 ```
 
---option substituters 'https://cache.nixos.org'
-опция для быстрейшего билда
-заранее задайте переменные
+`--option substituters 'https://cache.nixos.org'`
+опция для быстрейшего билда,
+заранее задайте переменные,
 запуск ./result/bin/telebot
 
 ```sh
@@ -52,13 +54,15 @@ nix develop .#withAutoLaunch --option substituters 'https://cache.nixos.org'
 # это запустит withAutoLaunch пакетё
 ```
 
-заранее советую задать secrets.env
-в шелле запускайте telebot
-выход 'exit' или ctrl+d
+заранее советую задать `secrets.env`
+в шелле запускайте `telebot`
+выход `exit` или `ctrl+d`
 
 #### Для остальных пользователей:
 
-1. Установите python, через встроенный pip поставьте библиотеки: python-telegram-bot requests
+1. Установите python, через встроенный pip поставьте библиотеки:
+   - python-telegram-bot
+   - requests
 2. Задайте переменные или сделайте `export $(grep -v '^#' secrets.env | xargs)`
 3. Запустите [скрипт](./bot.py)
 
@@ -66,13 +70,13 @@ nix develop .#withAutoLaunch --option substituters 'https://cache.nixos.org'
 
 ## Цели:
 
-[X] Режим локальной БД
-[X] Режим ИИ
-[ ] Отправка фото и распознавание текста
+- [x] Режим локальной БД
+- [x] Режим ИИ
+- [ ] Отправка фото и распознавание текста
 
 ---
 
 ## Благодарности:
 
-- @anxety-solo за раннюю реализацию проекта W
-- @witttccchhher за идеи и тестрирования сия убожества бота
+- [@anxety-solo](https://github.com/anxety-solo) за раннюю реализацию проекта W
+- [@witttccchhher](https://github.com/witttccchhher) за идеи и тестрирования сия убожества бота
