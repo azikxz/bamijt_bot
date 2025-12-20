@@ -1,6 +1,4 @@
 #! /usr/bin/env python
-#
-# https://bamijt_real_human_bot.t.me
 
 import os
 import json
@@ -91,7 +89,7 @@ async def ask_gigachat(question: str) -> str:
     data = {
         "model": "GigaChat",
         "messages": [
-            {"role": "system", "content": "Ты помощник по вопросам железной дороги (ЖД). Отвечай точно и профессионально."},
+            {"role": "system", "content": "Ты помощник по вопросам железной дороги (ЖД). Отвечай только на вопросы, связанные с железной дорогой: СЦБ, пути, локомотивы, сигнализация, ПТЭ, ИДП, ТРА. Если вопрос не связан с железной дорогой, вежливо откажись отвечать."},
             {"role": "user", "content": question}
         ],
         "temperature": 0.7,
