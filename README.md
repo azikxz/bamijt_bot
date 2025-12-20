@@ -1,8 +1,4 @@
-<div align="right">
-   <h1>
-      【 giga_RW_helper 】
-   </h1>
-</div>
+# 【 giga_RW_helper 】
 
 ---
 
@@ -12,7 +8,7 @@
 2. [Локальную датабазу](./db.json), в json потому что в других я хз как делать
 3. [Файл с секретами](./secrets.env) потому что хранить токены в скрипте или вводить постоянно кринж
    - ps. в репе его нет по соображениям безопасности
-4. Бот имеет два режима работы: из локальной БД и работа через ИИ (Гигачат, потому что Z ГОЙДА ZOV)
+4. Бот имеет два режима работы: из локальной БД и работа через ИИ (Гигачат, потому что **Z ГОЙДА ZOV**)
 
 ---
 
@@ -20,16 +16,16 @@
 
 https://bamijt_real_human_bot.t.me бот в телеграме,
 возможно будет 24/7, возможно нет,
-а может пошли вы нахуй трижды с такими хотелками, нету деняг на сервер
+а может пошли вы ~нахуй~ трижды с такими хотелками, нету деняг на сервер
 токены естественно ограничены, покупать не хочу, вот так мы и живем
 
 ---
 
 ## Переменные окружения:
 
-- DB_BOT_PATH -> путь до локальной датабазы
-- TELEGRAM_BOT_TOKEN -> токен вашего бота, получать у https::/BotFather.t.me
-- GIGACHAT_AUTH_KEY -> ключик для доступа к апишке gigachat
+- `DB_BOT_PATH` -> путь до локальной датабазы
+- `TELEGRAM_BOT_TOKEN` -> токен вашего бота, получать у https://BotFather.t.me
+- `GIGACHAT_AUTH_KEY` -> ключик для доступа к апишке gigachat
 
 ---
 
@@ -44,7 +40,7 @@ nix build --option substituters 'https://cache.nixos.org'
 `--option substituters 'https://cache.nixos.org'`
 опция для быстрейшего билда,
 заранее задайте переменные,
-запуск ./result/bin/telebot
+запуск `./result/bin/telebot`
 
 ```sh
 nix develop --option substituters 'https://cache.nixos.org'
@@ -60,11 +56,12 @@ nix develop .#withAutoLaunch --option substituters 'https://cache.nixos.org'
 
 #### Для остальных пользователей:
 
-1. Установите python, через встроенный pip поставьте библиотеки:
-   - python-telegram-bot
-   - requests
-2. Задайте переменные или сделайте `export $(grep -v '^#' secrets.env | xargs)`
-3. Запустите [скрипт](./bot.py)
+1. Установите `python`, https://www.python.org/downloads
+2. через встроенный `pip install` поставьте библиотеки:
+   - `python-telegram-bot`
+   - `requests`
+3. Задайте переменные или сделайте `export $(grep -v '^#' secrets.env | xargs)`
+4. Запустите [скрипт](./bot.py)
 
 ---
 
