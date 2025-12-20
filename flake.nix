@@ -6,6 +6,7 @@
 
   outputs =
     inputs@{
+      self,
       ...
     }:
     inputs.flake-utils.lib.eachDefaultSystem (
@@ -21,10 +22,47 @@
             ;
         };
 
-        py = pkgs.python312;
-        pyPkgs = py.pkgs;
+        pyPkgs = pkgs.python312.pkgs;
+
+        propagatedBuildInputs = lib.attrValues {
+          inherit (pyPkgs)
+            python-telegram-bot
+            requests
+            ;
+        };
       in
       {
+        devShells =
+          let
+            makeShell =
+              additionalPkgs: shellLines:
+              pkgs.mkShell {
+                packages = [
+                  self.packages.${system}.default
+                  pkgs.black
+                ]
+                ++ additionalPkgs
+                ++ propagatedBuildInputs;
+
+                shellHook = ''
+                  if [ -f "secrets.env" ]; then
+                      export $(grep -v '^#' secrets.env | xargs)
+                      echo "Секретные переменные загружены!!!"
+                  else
+                      echo "Файлов с секретами не существует..."
+                  fi
+                ''
+                + shellLines;
+              };
+          in
+          rec {
+            default = withoutAutoLaunch;
+            withoutAutoLaunch = makeShell [ ] (toString null);
+            withAutoLaunch = makeShell [ ] ''
+              ${lib.getExe self.packages.${system}.default}
+            '';
+          };
+
         packages.default = pyPkgs.buildPythonApplication {
           pname = "telebot-bamijt";
           version = "git";
@@ -33,14 +71,9 @@
           # in phases u can use
           # $src/file.py or file.py
 
-          propagatedBuildInputs = lib.attrValues {
-            inherit (pyPkgs)
-              aiogram
-              python-telegram-bot
-              requests
-              pyyaml
-              ;
-          };
+          inherit
+            propagatedBuildInputs
+            ;
 
           format = "other";
 
@@ -51,7 +84,7 @@
           '';
 
           meta = {
-            description = "Telegram bot for БАмИЖТ";
+            description = "Телеграм ботяра для БАмИЖТ";
             license = lib.licenses.mit;
             platforms = [ "x86_64-linux" ];
             maintainers = with lib.maintainers; [ azikxz ];
