@@ -53,7 +53,7 @@ def get_gigachat_token():
     global GIGACHAT_TOKEN
     if not GIGACHAT_AUTH_KEY:
         return None
-    
+
     url = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
     payload = {'scope': 'GIGACHAT_API_PERS'}
     headers = {
@@ -62,7 +62,7 @@ def get_gigachat_token():
         'RqUID': str(uuid.uuid4()),
         'Authorization': f'Basic {GIGACHAT_AUTH_KEY}'
     }
-    
+
     try:
         response = requests.post(url, headers=headers, data=payload, verify=False)
         response.raise_for_status()
@@ -74,18 +74,18 @@ def get_gigachat_token():
 
 async def ask_gigachat(question: str) -> str:
     global GIGACHAT_TOKEN
-    
+
     if not GIGACHAT_TOKEN:
         token = get_gigachat_token()
         if not token:
             return "❌ Ошибка авторизации GigaChat"
-    
+
     url = "https://gigachat.devices.sberbank.ru/api/v1/chat/completions"
     headers = {
         'Accept': 'application/json',
         'Authorization': f'Bearer {GIGACHAT_TOKEN}'
     }
-    
+
     data = {
         "model": "GigaChat",
         "messages": [
@@ -95,14 +95,14 @@ async def ask_gigachat(question: str) -> str:
         "temperature": 0.7,
         "max_tokens": 500
     }
-    
+
     try:
         response = requests.post(url, headers=headers, json=data, verify=False)
         if response.status_code == 401:
             get_gigachat_token()
             headers['Authorization'] = f'Bearer {GIGACHAT_TOKEN}'
             response = requests.post(url, headers=headers, json=data, verify=False)
-        
+
         response.raise_for_status()
         result = response.json()
         return result["choices"][0]["message"]["content"]
@@ -112,7 +112,7 @@ async def ask_gigachat(question: str) -> str:
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.strip()
     chat_id = update.effective_chat.id
-    
+
     if text == "📋 Список вопросов":
         await list_qa(update, context)
     elif text == "🗑️ Очистить историю":
@@ -123,7 +123,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await toggle_mode(update, context)
     else:
         current_mode = MODE.get(chat_id, "db")
-        
+
         if current_mode == "db":
             answer = None
             user_text = text.rstrip('?').strip().lower()
@@ -132,7 +132,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 if user_text == normalized_q:
                     answer = QA[question]
                     break
-            
+
             if answer:
                 formatted_answer = f"{answer}\n\n🔹 *Источник:* База знаний ЖД"
                 await update.message.reply_text(formatted_answer, parse_mode='Markdown')
